@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Archive | Boutique Store</title>
+
+<style>
+:root{
+  --pink:#f5c6d6;
+  --beige:#f8f1ea;
+  --dark:#3b2b2b;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:var(--beige);
+  animation:fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== HEADER ===== */
+header{
+  background:var(--pink);
+  padding:20px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+header h1{
+  margin:0;
+  color:var(--dark);
+  letter-spacing:2px;
+}
+
+nav a{
+  margin:0 15px;
+  text-decoration:none;
+  color:var(--dark);
+  font-weight:600;
+}
+
+.cart-btn{
+  background:var(--dark);
+  color:white;
+  padding:10px 15px;
+  border:none;
+  cursor:pointer;
+}
+
+/* ===== HERO ===== */
+.hero{
+  height:70vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),
+  url("images/bluebag.jpg") center/cover;
+  color:white;
+  text-align:center;
+}
+
+.hero h2{
+  font-size:48px;
+  letter-spacing:3px;
+}
+
+/* ===== SECTION ===== */
+.section{
+  padding:70px 50px;
+}
+
+.section h2{
+  text-align:center;
+  margin-bottom:40px;
+  color:var(--dark);
+  letter-spacing:2px;
+}
+
+/* ===== PRODUCTS ===== */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:35px;
+}
+
+.product{
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 15px 40px rgba(0,0,0,.12);
+  transition:.4s;
+}
+
+.product:hover{
+  transform:translateY(-10px);
+}
+
+.product img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+}
+
+.product-info{
+  padding:20px;
+  text-align:center;
+}
+
+.product-info h3{
+  margin:10px 0;
+}
+
+.product-info button{
+  background:var(--dark);
+  color:white;
+  border:none;
+  padding:12px;
+  width:100%;
+  cursor:pointer;
+  border-radius:30px;
+}
+
+/* ===== CART SIDEBAR ===== */
+#cart{
+  position:fixed;
+  top:0;
+  right:-400px;
+  width:350px;
+  height:100%;
+  background:white;
+  box-shadow:-10px 0 30px rgba(0,0,0,.2);
+  padding:20px;
+  transition:.5s;
+  z-index:200;
+}
+
+#cart.active{
+  right:0;
+}
+
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  margin:15px 0;
+}
+
+.checkout{
+  background:var(--dark);
+  color:white;
+  padding:12px;
+  border:none;
+  width:100%;
+  cursor:pointer;
+}
+
+/* ===== CHECKOUT MODAL ===== */
+#checkoutModal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal{
+  background:white;
+  padding:30px;
+  width:90%;
+  max-width:400px;
+  border-radius:15px;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>The Archive</h1>
+  <nav>
+    <a href="#belts">Belts</a>
+    <a href="#bags">Bags</a>
+    <a href="#makeup">Makeup</a>
+  </nav>
+  <button class="cart-btn" onclick="toggleCart()">🛒 Cart</button>
+</header>
+
+<div class="hero">
+  <h2>Second-Hand Luxury Boutique</h2>
+</div>
+
+<!-- BELTS -->
+<div class="section" id="belts">
+<h2>Belts</h2>
+<div class="products">
+  <div class="product">
+    <img src="images/belt1.jpg">
+    <div class="product-info">
+      <h3>Belt 1</h3>
+      <p>Rs 1999</p>
+      <button onclick="add('Belt 1',1999)">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="images/belt2.jpg">
+    <div class="product-info">
+      <h3>Belt 2</h3>
+      <p>Rs 2199</p>
+      <button onclick="add('Belt 2',2199)">Add to Cart</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- BAGS -->
+<div class="section" id="bags">
+<h2>Bags</h2>
+<div class="products">
+  <div class="product">
+    <img src="images/redbag.jpg">
+    <div class="product-info">
+      <h3>Red Bag</h3>
+      <p>Rs 3499</p>
+      <button onclick="add('Red Bag',3499)">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="images/bluebag.jpg">
+    <div class="product-info">
+      <h3>Blue Bag</h3>
+      <p>Rs 3299</p>
+      <button onclick="add('Blue Bag',3299)">Add to Cart</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MAKEUP -->
+<div class="section" id="makeup">
+<h2>Makeup Kits</h2>
+<div class="products">
+  <div class="product">
+    <img src="images/makeup1.jpg">
+    <div class="product-info">
+      <h3>Makeup Kit 1</h3>
+      <p>Rs 2599</p>
+      <button onclick="add('Makeup Kit 1',2599)">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="images/makeup2.jpg">
+    <div class="product-info">
+      <h3>Makeup Kit 2</h3>
+      <p>Rs 2799</p>
+      <button onclick="add('Makeup Kit 2',2799)">Add to Cart</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CART -->
+<div id="cart">
+<h3>Your Cart</h3>
+<div id="items"></div>
+<h4 id="total"></h4>
+<button class="checkout" onclick="openCheckout()">Checkout</button>
+</div>
+
+<!-- CHECKOUT -->
+<div id="checkoutModal">
+<div class="modal">
+<h3>Checkout</h3>
+<p><b>Cash on Delivery (Pakistan)</b></p>
+<p>JazzCash / EasyPaisa: <b>+923467942497</b></p>
+<input placeholder="Full Name">
+<input placeholder="Phone">
+<input placeholder="Address">
+<button class="checkout" onclick="order()">Place Order</button>
+</div>
+</div>
+
+<script>
+let cart=[];
+function toggleCart(){
+  document.getElementById("cart").classList.toggle("active");
+}
+
+function add(name,price){
+  cart.push({name,price});
+  render();
+}
+
+function render(){
+  let html="",total=0;
+  cart.forEach(i=>{
+    html+=`<div class="cart-item"><span>${i.name}</span><span>Rs ${i.price}</span></div>`;
+    total+=i.price;
+  });
+  document.getElementById("items").innerHTML=html;
+  document.getElementById("total").innerText="Total: Rs "+total;
+}
+
+function openCheckout(){
+  document.getElementById("checkoutModal").style.display="flex";
+}
+
+function order(){
+  alert("Order placed successfully!");
+  location.reload();
+}
+</script>
+
+</body>
+</html>
